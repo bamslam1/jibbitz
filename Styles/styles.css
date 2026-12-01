@@ -107,6 +107,7 @@ button {
   margin: 0 auto 20px;   /* auto on both sides centers it; 20px below */
   padding: 20px 20px;
   text-decoration: none;
+  margin-bottom: 100px;
 }
 
 /* ---------- Header pill ---------- */
