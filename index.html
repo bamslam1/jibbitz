@@ -12,11 +12,98 @@
   <link rel="stylesheet" href="Styles/styles.css">
 </head>
 <body>
-  <input type="radio" name="theme-group" id="force-dark" class="theme-trigger">
-  <input type="radio" name="theme-group" id="force-light" class="theme-trigger">
+  <select class="select">
+    <option id="originalThemeOption" value="" selected disabled style="cursor: not-allowed;">Change Theme</option>
+    <!--<option data-valid value="white">Disabled</option>-->
+    <option for="force-dark" data-valid value="black" style="background-color: black; color: white;">Black</option>
+    <option data-valid value="white" style="background-color: white;">White</option>
+    <option data-valid value="blue" style="background-color: blue; color: white;">Blue</option>
+    <option data-valid value="red" style="background-color: red;">Red</option>
+    <option data-valid value="orange" style="background-color: orange;">Orange</option>
+    <option data-valid value="green" style="background-color: green;">Green</option>
+    <option data-valid value="limegreen" style="background-color: limegreen;">Light Green</option>
+    <option data-valid value="purple" style="background-color: purple; color: white;">Purple</option>
+    <option data-valid value="yellow" style="background-color: yellow;">Yellow</option>
+    <option id="customThemeOption" style="background-color: dimgrey;" onclick="customTheme();">Custom</option>
+  </select>
+  <div id="customThemeRow" hidden>
+    <!--<label for="customThemeRgb1">Enter RGB Value. Click anywhere to dismiss.</label>-->
+  <input
+    type="number"
+    inputmode="numeric"
+    pattern="\d*"
+    id="customThemeRgb1"
+    onkeydown="
+    if(event.key === 'Enter') {
+      if(this.value === '') this.value = 0;
+      document.getElementById('customThemeRgb2').focus();}"
+    class="customTheme"
+    placeholder="RED">
 
-  <label for="force-dark" class="btn-dark theme-btn">Dark Mode</label>
-  <label for="force-light" class="btn-light theme-btn">Light Mode</label>
+    <input
+      type="number"
+      inputmode="numeric"
+      pattern="\d*"
+      id="customThemeRgb2"
+      onkeydown="
+      if(event.key === 'Enter') {
+        if(this.value === '') this.value = 0;
+        document.getElementById('customThemeRgb3').focus();
+      } else if (event.key === 'Backspace' && document.getElementById('customThemeRgb2').value === '') {
+        document.getElementById('customThemeRgb1').focus();
+      }"
+      class="customTheme"
+      placeholder="GREEN">
+
+    <input
+      type="number"
+      inputmode="numeric"
+      pattern="\d*"
+      maxlength="3"
+      id="customThemeRgb3"
+      onkeydown="if(event.key === 'Enter') {
+        if(this.value === '') this.value = 0;
+        setCustomTheme();
+      } else if (event.key === 'Backspace' && document.getElementById('customThemeRgb3').value === '') {
+        document.getElementById('customThemeRgb2').focus();
+      }"
+      class="customTheme"
+      placeholder="BLUE">
+  </div>
+
+  <noscript>
+    <style>
+      .js-off {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font: bold 20px sans-serif;
+        z-index: 99999;
+        display: fixed !important;
+      }
+      .page-content {
+        display: none !important;
+      }
+    </style>
+    <p class="js-off">
+      <strong>JavaScript is required.</strong> This site requires JavaScript to run.
+      Please enable it in your browser settings, then reload the page.
+      If the problem persists, try a current version of a modern browser such as
+      <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Google Chrome</a>.
+      If the problem persists after updating to the newest version, please visit
+      <a href="https://github.com/bamslam1/french/issues">https://github.com/bamslam1/french/issues</a> to report a bug.
+    </p>
+  </noscript>
+
+  <div class="js-off" hidden>
+    <input type="radio" name="theme-group" id="force-dark" class="theme-trigger">
+    <input type="radio" name="theme-group" id="force-light" class="theme-trigger">
+
+    <label for="force-dark" class="btn-dark theme-btn">Dark Mode</label>
+    <label for="force-light" class="btn-light theme-btn">Light Mode</label>
+  </div>
 
   <header class="site-header">
     <div class="brand">Charmify</div>
@@ -31,6 +118,17 @@
       </ul>
       <p class="note">Prices may vary</p>
     </section>
+
+    <section class="hours">
+      <h2>HOURS</h2>
+      <p>
+        Dec 1st
+          <p style="text-indent: 40px;">8:30 AM-2:15 PM, 5:00 PM-7:00 PM</p>
+        <br>
+        Dec 2nd
+          <p style="text-indent: 40px;">8:30 AM-11:45 PM</p>
+      </p>
+    </section>
   </main>
 
   <footer class="container contact">
@@ -39,6 +137,9 @@
     <p><a href="mailto:ba02.mcdougall@surreyschools.ca" id="mail">ba02.mcdougall@surreyschools.ca</a></p>
   </footer>
   </div>
-  <a href="https://bamslam1.github.io/my-projects" class="games-btn">Games</a>
+  <img src="Images/Croc-Charm-Usage.webp" alt="Product Instructions">
+  <!--<img src="Images/Croc">-->
+  <a href="https://bamslam1.github.io/my-projects/?from=charmify" class="games-btn">Games</a>
+  <script src="Scripts/scripts.js" defer></script>
 </body>
 </html>
