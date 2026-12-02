@@ -1,6 +1,5 @@
 :root {
-  --bg-color: rgb(244, 243, 242);
-  --text-color: rgb(25, 25, 25);
+  --bg-color: black;
   --show-light-btn: none;
   --show-dark-btn: inline-block;
   --hyperlink-color: #2424ff;
@@ -8,24 +7,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-color: rgb(25, 25, 25);
-    --text-color: rgb(244, 243, 242);
+    --bg-color: black;
     --show-light-btn: inline-block;
     --show-dark-btn: none;
   }
 }
 
 :root:has(#force-dark:checked) {
-  --bg-color: rgb(25, 25, 25);
-  --text-color: rgb(244, 243, 242);
+  --bg-color: black;
   --show-light-btn: inline-block;
   --show-dark-btn: none;
   --hyperlink-color: #006aff;
 }
 
 :root:has(#force-light:checked) {
-  --bg-color: rgb(244, 243, 242);
-  --text-color: rgb(25, 25, 25);
+  --bg-color: white;
   --show-light-btn: none;
   --show-dark-btn: inline-block;
   --hyperlink-color: #0000ff;
@@ -50,15 +46,15 @@ body {
   display: flex;
   flex-direction: column;
   border-top: 2px solid #4a4a4a;
-  background: var(--bg-color);
-  color: #000000;
+  color: #ffffff;
   font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: clamp(1.25rem, 2.2vw, 2.25rem);
-  transition: background-color 0.3s ease
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .theme-effect {
-  color: var(--text-color);
+  color: #ffffff;
   transition: color 0.3s ease;
 }
 
@@ -104,10 +100,10 @@ button {
 
 .games-btn {
   position: relative;
-  margin: 0 auto 20px;   /* auto on both sides centers it; 20px below */
+  margin: 0 auto 20px;
   padding: 20px 20px;
   text-decoration: none;
-  margin-bottom: 100px;
+  margin-bottom: 150px;
 }
 
 /* ---------- Header pill ---------- */
@@ -128,6 +124,7 @@ button {
   background: linear-gradient(90deg, #cdfbdb 0%, #96bbff 100%);
   font-size: clamp(1.25rem, 1.7vw, 1.9rem);
   text-align: center;
+  color: black;
 }
 
 /* ---------- Layout ---------- */
@@ -193,4 +190,135 @@ h2 {
 .contact a:hover,
 .contact a:focus-visible {
   text-decoration: underline;
+}
+
+/* ---------- Theme Switcher ---------- */
+
+#customThemeRow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  z-index: 99999;
+}
+
+/*#customThemeRow label {
+  text-align: center;
+  width: 100%;
+}*/
+
+.select {
+  appearance: base-select;
+  font: bold 24px sans-serif;
+  cursor: pointer;
+  bottom: 20px;
+  right: 25px;
+  max-width: 14rem;
+  max-height: 5rem;
+  margin-left: 5rem;
+  position: fixed;
+  z-index: 9999;
+  mix-blend-mode: normal;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 5px;
+}
+
+.select,
+.select::picker(select) {
+  appearance: base-select;
+}
+
+.select::picker(select) {
+  width: 14rem;
+  height: auto;
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+  border: 2px solid white;
+  border-radius: 8px;
+  background: #222;
+}
+
+.select option {
+  font-size: 18px;
+  padding: 10px 14px;
+  color: white;
+  -webkit-text-stroke: 1px black;
+  paint-order: stroke fill;
+}
+
+.select {
+  -webkit-text-stroke: 1px black;
+  paint-order: stroke fill;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.select option:disabled {
+  color: white;
+  opacity: 0.7;
+}
+
+.select:open::picker-icon {
+  content: "▼";
+}
+
+.select::picker-icon {
+  content: "▲";
+}
+
+.select option:hover,
+.select option:focus-visible {
+  filter: brightness(1.25);
+  outline: 2px solid black;
+  outline-offset: -2px;
+}
+
+.select option::checkmark { display: none; }
+
+.select option {
+  color: white;
+  -webkit-text-stroke: 1px black;
+}
+
+input[type="number"] {
+  font: normal 14px verdana;
+  padding: 7px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  width: 30%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+p, h1, h2, span, ul {
+  mix-blend-mode: difference;
+}
+
+/* ---------- Other ---------- */
+
+img {
+  max-height: 75vh;  /* fallback for old browsers */
+  max-height: 75dvh;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  display: relative;
+  width: fit-content;
 }
